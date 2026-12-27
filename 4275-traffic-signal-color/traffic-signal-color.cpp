@@ -9,7 +9,16 @@ int init = []{
 }();
 class Solution {
 public:
-    string trafficSignal(int timer) {
-        return (timer == 0) ? "Green" : (timer == 30) ? "Orange" : (timer > 30 && timer <= 90) ? "Red" : "Invalid";
+    string trafficSignal(int t) {
+          if(30<t&&t<=90){
+            return "Red";
+        }
+        else if(t==30){
+            return "Orange";
+        }
+        else if(t==0){
+            return "Green";
+        }
+        return "Invalid";
     }
 };
