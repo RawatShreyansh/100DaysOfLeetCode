@@ -12,23 +12,19 @@ int init = [] {
 class Solution {
 public:
     int secondHighest(string s) {
-        vector<int> digits(10,-1);
-        for(const char& ch: s){
+        int first = -1, second = -1;
+        for(const char& ch : s){
             if(isdigit(ch)){
-                digits[ch - '0']++;
-            }
-        }        
-
-        int counter = 0;
-        for(int i = 9; i >= 0; --i){
-            if(digits[i] > -1){
-                if(counter > 0){
-                    return i;
+                int num = ch - '0';
+                if(num > first){
+                    second = first;
+                    first = num;
+                }else if(num < first && num > second){
+                    second = num;
                 }
-                ++counter;
             }
         }
 
-        return -1;
+        return second;
     }
 };
